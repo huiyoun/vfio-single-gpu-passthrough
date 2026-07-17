@@ -1,0 +1,7 @@
+[Unit]
+Description=Auto-attach allowlisted USB device %i to a libvirt guest
+After=libvirtd.service virtqemud.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/vfio-vm/winvm_usb_hotplug.sh attach %i

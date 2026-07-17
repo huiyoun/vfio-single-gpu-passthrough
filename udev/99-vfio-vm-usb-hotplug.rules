@@ -1,0 +1,3 @@
+# Replace 1234/abcd with a USB vendor/product pair that is also in USB_ALLOWLIST.
+# Copy this file to /etc/udev/rules.d/ only after replacing both placeholders.
+# ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="1234", ATTR{idProduct}=="abcd", TAG+="systemd", ENV{SYSTEMD_WANTS}+="vfio-vm-usb-hotplug@1234-abcd.service"
